@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <title>{% block title %}Personal Site{% endblock %}</title>
+    <link rel="stylesheet" href="/static/style.css">
+  </head>
+  <body class="bg-gray-950 text-gray-100 min-h-screen p-8">
+    <nav class="max-w-2xl mx-auto flex gap-6 text-sm text-gray-400 mb-20">
+      <a href="/" class="hover:text-white">Home</a>
+      <a href="/about" class="hover:text-white">About</a>
+      <a href="/projects" class="hover:text-white">Projects</a>
+      <a href="/chronicles" class="hover:text-white">Chronicles</a>
+    </nav>
+    <main class="max-w-2xl mx-auto">
+      {% block content %}{% endblock %}
+    </main>
+  </body>
+</html>
