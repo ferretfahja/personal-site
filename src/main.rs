@@ -10,6 +10,7 @@ async fn main() {
 
     let app = Router::new()
         .route("/", get(home))
+        .route("/about", get(about))
         .nest_service("/static", ServeDir::new("static"))
         .with_state(tera);
 
@@ -29,5 +30,16 @@ async fn home(
     ctx.insert("bio", "Fullstack dev, Rustacean in training, ferret enthusiast.");
 
     let rendered = tera.render("home.html", &ctx).unwrap();
+    Html(rendered)
+}
+
+async fn about(
+    axum::extract::State(tera): axum::extract::State<Arc<Tera>>,
+) -> Html<String> {
+    let mut ctx = Context::new();
+    ctx.insert("title", "Nate's Personal Site");
+    ctx.insert("bio", "Fullstack dev, Rustacean in training, ferret enthusiast.");
+
+    let rendered = tera.render("about.html", &ctx).unwrap();
     Html(rendered)
 }
