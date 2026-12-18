@@ -1,7 +1,6 @@
 +++
 title = "I'm making a game, and I have no idea how"
 date = 2026-12-18
-draft = true
 +++
 
 I've wanted to make a game for a long time. I've never made one. So I'm starting with a zombie survival city builder, which is a perfectly reasonable first project and not at all too big.

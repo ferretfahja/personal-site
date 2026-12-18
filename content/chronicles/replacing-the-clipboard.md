@@ -1,7 +1,6 @@
 +++
 title = "Replacing a ferret rescue's clipboard"
 date = 2026-12-18
-draft = true
 +++
 
 [Ferret Dreams](https://ferretdreams.org) has 30 cages on its cleaning schedule. Each one needs fresh bedding, a water bowl change and a food change every two weeks. That all used to live on a paper clipboard.
