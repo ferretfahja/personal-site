@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>Replacing a ferret rescue&#39;s clipboard · spaceferret</title>
+    <meta name="description" content="">
+    <link rel="icon" href="https://spaceferret.dev/favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="https://spaceferret.dev/style.css?h=f64a03c7fc9d43c2746f">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="https://spaceferret.dev">spaceferret</a>
+      <nav aria-label="Main">
+        <a href="https://spaceferret.dev/about/">About</a>
+        <a href="https://spaceferret.dev/projects/">Projects</a>
+        <a href="https://spaceferret.dev/chronicles/">Chronicles</a>
+      </nav>
+    </header>
+    <main id="main">
+      
+<article class="prose">
+  <h1>Replacing a ferret rescue&#39;s clipboard</h1>
+  <p class="muted"><time datetime="2026-12-18">2026-12-18</time></p>
+  
+  <p><a rel="external" href="https://ferretdreams.org">Ferret Dreams</a> has 30 cages on its cleaning schedule. Each one needs fresh bedding, a water bowl change and a food change every two weeks. That all used to live on a paper clipboard.</p>
+<p>The clipboard worked. But only one person could read it at a time, and it never told anyone what was overdue.</p>
+<p>So I built <a href="https://spaceferret.dev/projects/ferret-cage-tracker/">a tracker</a>. It looks like the old sheet on purpose, because nobody volunteers at a ferret rescue to learn new software. Green means fresh, yellow means due soon and red means overdue.</p>
+<h2 id="what-i-got-wrong">What I got wrong</h2>
+<p><strong>Computers can't count cages.</strong> Sorted as text, cage 10 W comes right after 1 T, and cage 2 B shows up much later. The fix was to sort by the number at the front first:</p>
+<pre><code data-lang="sql">ORDER BY CAST(cage_no AS INTEGER), cage_no
+</code></pre>
+<p><strong>Logging was too slow.</strong> Each task on each cage was its own trip through a pop-up. Fully cleaning two cages meant six trips. Now you tick the cages, tick the tasks and save once.</p>
+<p><strong>You couldn't delete a cage.</strong> Once a cage had any cleaning history, the database refused to remove it, and the app didn't say why.</p>
+<p>None of that showed up until there were real cages and real data in it.</p>
+<h2 id="what-s-next">What's next</h2>
+<p>More small tools for the rescue, as long as they save volunteers time. If you'd like to help the ferrets directly, you can <a rel="external" href="https://www.ferretdreams.org/help-us-help-ferrets">donate</a> or <a rel="external" href="https://ferretdreams.org/our-adoption-process">adopt one</a>.</p>
+
+</article>
+
+    </main>
+    <footer>
+      <a href="https://codeberg.org/spaceferret" rel="me">Codeberg</a>
+      <span>Built with Zola</span>
+    </footer>
+  </body>
+</html>
