@@ -2,18 +2,29 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8">
-    <title>{% block title %}Personal Site{% endblock %}</title>
-    <link rel="stylesheet" href="/static/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="dark light">
+    <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+    <meta name="description" content="{% block description %}{{ config.description }}{% endblock description %}">
+    <link rel="icon" href="{{ get_url(path='favicon.svg') }}" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ get_url(path='style.css', cachebust=true) }}">
   </head>
-  <body class="bg-gray-950 text-gray-100 min-h-screen p-8">
-    <nav class="max-w-2xl mx-auto flex gap-6 text-sm text-gray-400 mb-20">
-      <a href="/" class="hover:text-white">Home</a>
-      <a href="/about" class="hover:text-white">About</a>
-      <a href="/projects" class="hover:text-white">Projects</a>
-      <a href="/chronicles" class="hover:text-white">Chronicles</a>
-    </nav>
-    <main class="max-w-2xl mx-auto">
-      {% block content %}{% endblock %}
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <a class="brand" href="{{ get_url(path='/') }}">spaceferret</a>
+      <nav aria-label="Main">
+        <a href="{{ get_url(path='@/about.md') }}">About</a>
+        <a href="{{ get_url(path='@/projects/_index.md') }}">Projects</a>
+        <a href="{{ get_url(path='@/chronicles/_index.md') }}">Chronicles</a>
+      </nav>
+    </header>
+    <main id="main">
+      {% block content %}{% endblock content %}
     </main>
+    <footer>
+      <a href="{{ config.extra.codeberg }}" rel="me">Codeberg</a>
+      <span>Built with Zola</span>
+    </footer>
   </body>
 </html>

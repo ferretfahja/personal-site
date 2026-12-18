@@ -1,0 +1,41 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="hero">
+  <h1>{{ section.title }}</h1>
+  <div class="lead">{{ section.content | safe }}</div>
+</section>
+
+<section class="rescue">
+  <h2>Help some ferrets</h2>
+  <p>
+    I'm on the board of <a href="{{ config.extra.rescue.site }}">Ferret Dreams Rescue &amp; Adoption</a>,
+    a nonprofit, no-kill ferret rescue in Denver, Colorado. I also build software to help it run.
+  </p>
+  <p class="links">
+    <a class="button" href="{{ config.extra.rescue.donate }}">Donate</a>
+    <a href="{{ config.extra.rescue.adopt }}">Adopt a ferret</a>
+    <a href="{{ config.extra.rescue.wishlist }}">Chewy wish list</a>
+  </p>
+</section>
+
+<section>
+  <h2>Projects</h2>
+  {% set projects = get_section(path="projects/_index.md") %}
+  {% for project in projects.pages %}
+    {% include "project-card.html" %}
+  {% endfor %}
+</section>
+
+{% set chronicles = get_section(path="chronicles/_index.md") %}
+{% if chronicles.pages %}
+<section>
+  <h2>Recent posts</h2>
+  <ul class="posts">
+    {% for post in chronicles.pages %}{% if loop.index <= 3 %}
+    <li><a href="{{ post.permalink }}">{{ post.title }}</a> <time datetime="{{ post.date }}">{{ post.date }}</time></li>
+    {% endif %}{% endfor %}
+  </ul>
+</section>
+{% endif %}
+{% endblock content %}

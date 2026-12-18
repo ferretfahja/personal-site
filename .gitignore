@@ -1,3 +1,6 @@
+/public
 /target
-tailwindcss
-static/style.css
+
+# Holds credentials for the cage tracker
+docker-compose.yaml
+.env

@@ -1,0 +1,15 @@
+base_url = "https://spaceferret.dev"
+title = "spaceferret"
+description = "Nate's corner of the internet: web apps, Rust and ferrets."
+default_language = "en"
+compile_sass = false
+build_search_index = false
+
+[extra]
+codeberg = "https://codeberg.org/spaceferret"
+
+[extra.rescue]
+site = "https://ferretdreams.org"
+donate = "https://www.ferretdreams.org/help-us-help-ferrets"
+adopt = "https://ferretdreams.org/our-adoption-process"
+wishlist = "https://www.chewy.com/g/ferret-dreams-rescue-adoption_b76858424"
